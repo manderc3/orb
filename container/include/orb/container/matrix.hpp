@@ -113,7 +113,7 @@ public:
         // Get an iterator to the end of the next row that has not had
         // "newColumnCount" worth of cells added to it.
         auto itNextRowEnd = std::next(itBegin, ((m_Width + newColumnCount) * rowNum) + m_Width);
-        m_Cells.insert(itNextRowEnd, {});
+        m_Cells.insert(itNextRowEnd, 0);
       }
     }
 

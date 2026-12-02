@@ -1,29 +1,39 @@
 #include "orb/container/matrix.hpp"
 #include <catch2/catch_test_macros.hpp>
 
+template <typename T> void CheckRow(const Matrix2D<T>& m, const std::size_t rowNum, const std::vector<T> values)
+{
+  REQUIRE(rowNum < m.GetHeight());
+  REQUIRE(values.size() == m.GetWidth());
+
+  for (std::size_t i = 0; i < rowNum; i++)
+  {
+    REQUIRE(m[i, rowNum] == values[i]);
+  }
+}
+
 TEST_CASE("Adding columns and rows.")
 {
-  Matrix2D<int> foo;
-  REQUIRE_NOTHROW(foo.AddColumns(4), "Threw when adding four columns.");
-  REQUIRE_NOTHROW(foo[0, 0] = 10, "Threw while setting cell [0, 0].");
-  REQUIRE_NOTHROW(foo[1, 0] = 20, "Threw while setting cell [1, 0].");
-  REQUIRE_NOTHROW(foo[2, 0] = 30, "Threw while setting cell [2, 0].");
-  REQUIRE_NOTHROW(foo[3, 0] = 40, "Threw while setting cell [3, 0].");
+  Matrix2D<int> m;
+  REQUIRE_NOTHROW(m.AddColumns(4), "Threw when adding four columns.");
+  REQUIRE_NOTHROW(m[0, 0] = 10, "Threw while setting cell [0, 0].");
+  REQUIRE_NOTHROW(m[1, 0] = 20, "Threw while setting cell [1, 0].");
+  REQUIRE_NOTHROW(m[2, 0] = 30, "Threw while setting cell [2, 0].");
+  REQUIRE_NOTHROW(m[3, 0] = 40, "Threw while setting cell [3, 0].");
 
-  REQUIRE_NOTHROW(foo.AddRowBelow(), "Threw while adding bottom row.");
-  REQUIRE(foo[0, 0] == 10);
-  REQUIRE(foo[1, 0] == 20);
-  REQUIRE(foo[2, 0] == 30);
-  REQUIRE(foo[3, 0] == 40);
-  REQUIRE(foo[0, 1] == 0);
-  REQUIRE(foo[1, 1] == 0);
-  REQUIRE(foo[2, 1] == 0);
-  REQUIRE(foo[3, 1] == 0);
+  REQUIRE_NOTHROW(m.AddRowBelow(), "Threw while adding bottom row.");
 
-  // PrintMatrix(foo);
+  CheckRow(m, 0, {10, 20, 30, 40});
+  CheckRow(m, 1, {0, 0, 0, 0});
 
-  // std::cout << "Adding a row above..." << std::endl;
-  // foo.AddRowAbove();
+  REQUIRE_NOTHROW(m.AddRowAbove(), "Threw while adding new top row.");
 
-  // PrintMatrix(foo);
+  CheckRow(m, 0, {0, 0, 0, 0});
+  CheckRow(m, 1, {10, 20, 30, 40});
+  CheckRow(m, 2, {0, 0, 0, 0});
+
+  REQUIRE_NOTHROW(m.AddColumns(2), "Threw when adding two additional columns.");
+  CheckRow(m, 0, {0, 0, 0, 0, 0, 0});
+  CheckRow(m, 1, {10, 20, 30, 40, 0, 0});
+  CheckRow(m, 2, {0, 0, 0, 0, 0, 0});
 }
