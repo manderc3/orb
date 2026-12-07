@@ -20,14 +20,13 @@ TEST_CASE("Adding columns and rows.")
   REQUIRE_NOTHROW(m[1, 0] = 20, "Threw while setting cell [1, 0].");
   REQUIRE_NOTHROW(m[2, 0] = 30, "Threw while setting cell [2, 0].");
   REQUIRE_NOTHROW(m[3, 0] = 40, "Threw while setting cell [3, 0].");
+  CheckRow(m, 0, {10, 20, 30, 40});
 
   REQUIRE_NOTHROW(m.AddRowBelow(), "Threw while adding bottom row.");
-
   CheckRow(m, 0, {10, 20, 30, 40});
   CheckRow(m, 1, {0, 0, 0, 0});
 
   REQUIRE_NOTHROW(m.AddRowAbove(), "Threw while adding new top row.");
-
   CheckRow(m, 0, {0, 0, 0, 0});
   CheckRow(m, 1, {10, 20, 30, 40});
   CheckRow(m, 2, {0, 0, 0, 0});

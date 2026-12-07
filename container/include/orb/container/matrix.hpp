@@ -80,10 +80,7 @@ public:
 
   void AddRowBelow()
   {
-    for (std::size_t i = 0; i < m_Width; i++)
-    {
-      m_Cells.push_back(0);
-    }
+    m_Cells.resize(m_Cells.size() + m_Width, 0);
     m_Height++;
   }
 
@@ -91,11 +88,7 @@ public:
   {
     if (m_Height == 0)
     {
-      for (std::size_t i = 0; i < newColumnCount; i++)
-      {
-        m_Cells.push_back({});
-      }
-
+      m_Cells.resize(newColumnCount, 0);
       m_Height = 1;
       m_Width = newColumnCount;
       return;
