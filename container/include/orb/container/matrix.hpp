@@ -96,18 +96,16 @@ public:
 
     for (std::size_t rowNum = 0; rowNum < newColumnCount; rowNum++)
     {
-      for (std::size_t newColNum = 0; newColNum < newColumnCount; newColNum++)
-      {
-        // Obtain fresh iterators per iteration of the nested loop.
-        // Iterators may otherwise be invalidated due to std::vector
-        // resizing.
-        auto itBegin = m_Cells.begin();
+      // Obtain fresh iterators per iteration of the loop.
+      // Iterators may otherwise be invalidated due to std::vector
+      // resizing.
+      auto itBegin = m_Cells.begin();
 
-        // Get an iterator to the end of the next row that has not had
-        // "newColumnCount" worth of cells added to it.
-        auto itNextRowEnd = std::next(itBegin, ((m_Width + newColumnCount) * rowNum) + m_Width);
-        m_Cells.insert(itNextRowEnd, 0);
-      }
+      // Get an iterator to the end of the next row that has not had
+      // "newColumnCount" worth of cells added to it.
+      auto itNextRowEnd = std::next(itBegin, ((m_Width + newColumnCount) * rowNum) + m_Width);
+
+      m_Cells.insert(itNextRowEnd, newColumnCount, 0);
     }
 
     m_Width += newColumnCount;

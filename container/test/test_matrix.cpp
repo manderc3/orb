@@ -12,6 +12,10 @@ template <typename T> void CheckRow(const Matrix2D<T>& m, const std::size_t rowN
   }
 }
 
+// TODO
+// When new columns or rows are added. Use values other than
+// zero so we can see unique values are at correct positions
+// after additional rows or columns are added.
 TEST_CASE("Adding columns and rows.")
 {
   Matrix2D<int> m;
